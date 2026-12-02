@@ -5,6 +5,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
+  (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
+  model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft
+  keeps with the design, placed by its components, B-rep faces tessellated from their
+  exact NURBS form, mesh bodies as they are. The panel layout and the harnesses are
+  exported as designs (*Panel layout in 3D (SolidCraft)*, *Harnesses in 3D
+  (SolidCraft)*; exports `solidcraft` and `harness_solidcraft`): a component per
+  enclosure or harness with a coloured mesh body per item, z up. The data portal files
+  `.sc` files as 3D models.
 - **Contact images that can be placed** (#386): the contact image of a thermal overload
   relay no longer lies on the conductor of its third pole: coils and overload relays draw
   it right of all their connection points. Dragging the contact image of a selected
