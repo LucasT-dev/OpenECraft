@@ -80,6 +80,7 @@ Clearance top	Distância superior
 Clearances	Distâncias
 Client	Cliente
 Close	Fechar
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	O Cloudflare Access pede login: use Entrar com Cloudflare Access
 Code	Código
 Coding: {}	Codificação: {}
 Coil voltage	Tensão da bobina
@@ -622,6 +623,8 @@ Show the logos of the catalogs	Mostrar os logotipos dos catálogos
 Show the row after the column	Mostrar a linha após a coluna
 Side	Lado
 Sign in	Entrar
+Sign in with Cloudflare Access	Entrar com Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Login com Cloudflare Access no navegador…
 Sign out	Sair
 Sign the report	Assinar o relatório
 Signal lamp	Sinaleiro
@@ -630,6 +633,7 @@ Signed	Assinado
 Signed by {} on {}	Assinado por {} em {}
 Signed in as {}	Conectado como {}
 Signed in as {} ({})	Conectado como {} ({})
+Signed in with Cloudflare Access	Login feito com Cloudflare Access
 Signed out	Desconectado
 Signing in…	Entrando…
 Single-line / multi-line	Unifilar / multifilar
@@ -691,6 +695,7 @@ The long side of the modules along the rows	O lado longo dos módulos ao longo d
 The macro needs a name	A macro precisa de um nome
 The page is released	A página está liberada
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
+The sign-in was cancelled	O login foi cancelado
 The template has no parameter {}	O modelo não tem o parâmetro {}
 There is a connection symbol at this point already	Já existe um símbolo de conexão neste ponto
 Thermal	Térmica

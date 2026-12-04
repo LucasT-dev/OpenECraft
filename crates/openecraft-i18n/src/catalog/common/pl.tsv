@@ -80,6 +80,7 @@ Clearance top	Odstęp górny
 Clearances	Odstępy
 Client	Zleceniodawca
 Close	Zamknij
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access wymaga zalogowania: użyj Zaloguj przez Cloudflare Access
 Code	Kod
 Coding: {}	Kodowanie: {}
 Coil voltage	Napięcie cewki
@@ -622,6 +623,8 @@ Show the logos of the catalogs	Pokaż loga katalogów
 Show the row after the column	Pokaż wiersz po kolumnie
 Side	Strona
 Sign in	Zaloguj się
+Sign in with Cloudflare Access	Zaloguj przez Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Logowanie przez Cloudflare Access w przeglądarce…
 Sign out	Wyloguj się
 Sign the report	Podpisz protokół
 Signal lamp	Lampka sygnalizacyjna
@@ -630,6 +633,7 @@ Signed	Podpisany
 Signed by {} on {}	Podpisał {} dnia {}
 Signed in as {}	Zalogowano jako {}
 Signed in as {} ({})	Zalogowano jako {} ({})
+Signed in with Cloudflare Access	Zalogowano przez Cloudflare Access
 Signed out	Wylogowano
 Signing in…	Logowanie…
 Single-line / multi-line	Jednokreskowy / wielokreskowy
@@ -691,6 +695,7 @@ The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rz�
 The macro needs a name	Makro wymaga nazwy
 The page is released	Strona jest wydana
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
 Thermal	Termika
