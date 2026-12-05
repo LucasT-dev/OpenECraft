@@ -3,6 +3,14 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.6] - unreleased
+
+- **Arrow keys in the ribbon:** with the key tips on (Alt or F10), the left and right
+  arrow keys move through every ribbon tab, wrapping around at the ends.
+- **Add pane in the pane menu:** the three-dot menu of a pane lists the closed panes
+  (tools, navigators, Insert center, properties, layout panes), by area as in
+  *View › Panes*, and adds the one picked as a tab beside the pane.
+
 ## [0.1.5] - 2026-12-04
 
 - **Circuit simulation** (#263): the circuits of a project are simulated. Push buttons,
