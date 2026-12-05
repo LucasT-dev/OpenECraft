@@ -5,6 +5,20 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **EPLAN connection symbols in window macros** (#419): T-nodes, angles and double
+  junctions of an EPLAN window macro become T-junctions, corners and crossings of the
+  page, interruption points the interruption point symbol with their name (turned
+  towards the connection point in line with them), connection definition points without
+  graphic connection definition points and structure boxes structure boxes with their
+  aspects, instead of unresolved placements. The arms of a connection symbol come from
+  the connection points of its definition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` and the
+  placement's rotation, the source and targets of a T-junction from their order; without
+  the definition it stays unresolved. A macro with such objects is a window macro also
+  with a single device, also untagged, and inserting it (`insert_macro`, `place_part`,
+  the editor) draws the automatic connections between its items, so its wires appear;
+  they belong to its macro box, so updating and saving the box keep them. `place_part`
+  turns and mirrors its connection symbols with the devices. With *Auto-connect* on, the
+  editor also connects the connection points still free with the page.
 - **Project description on several lines** (#420): `{project.description}` joined the
   lines of the project description into one, while `{page.description}` and
   `{prop:project.description}` kept them. It now keeps them too, so a job title of
