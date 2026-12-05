@@ -5,6 +5,22 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Title blocks from DXF and DWG drawings** (#420): `title_block_from_dxf` (a command
+  of the sheets plugin, with the `content` of a DXF file; `title_block_from_file` reads
+  a DXF or DWG file on the command line) makes a title block of the project from a
+  block of a DXF drawing (or the drawing itself) inside a rectangle (`area`, else its
+  extents): lines cut at its edges, with their weights (own, by layer, by block or the
+  constant width of a polyline), polylines (their bulges as arcs of lines), circles and
+  arcs as lines, texts with their alignment, height and width factor (also that of
+  their text style; multiline texts on their attachment point), attributes and
+  attribute definitions as the placeholders given for their tags or texts (`map`:
+  `DRAWINGTITLE1={page.description};JOBNO={project}`), aligned and fitted texts fitted
+  into their length, nested blocks exploded (on layer 0 their elements take the layer
+  of the block reference), layers that are not plotted (off, frozen, not to plot,
+  `Defpoints`) and invisible attributes left out. A rectangle lower or narrower than
+  the title block area sits in its bottom right corner; a higher one needs its height
+  as the frame's `title_height`. It goes in through `set_title_block` and answers its
+  size and the attributes without a placeholder.
 - **Copper bars in the panel layout** (#421): `place_copper_bar` places a copper bar in
   its enclosure: the middle of its start on a face (`x`, `y`, `z`) or at a connection
   point of a device (`to=-Q1:2`), the direction of its first segment (`along`) and of

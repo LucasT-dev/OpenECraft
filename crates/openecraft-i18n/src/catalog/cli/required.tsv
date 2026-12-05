@@ -49,6 +49,7 @@ Creates or replaces a report scheme	Legt ein Auswertungsschema an oder ersetzt e
 Creator	Ersteller	Auteur	Autor
 DWG file	DWG-Datei	Fichier DWG	Archivo DWG
 DXF file	DXF-Datei	Fichier DXF	Archivo DXF
+DXF or DWG file	DXF- oder DWG-Datei	Fichier DXF ou DWG	Archivo DXF o DWG
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro oder Other (Standard: nach Dateiname)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro ou Other (par défaut : d'après le nom de fichier)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro u Other (predeterminado: según el nombre del archivo)
 Date for the exchange log	Datum für das Austauschprotokoll	Date pour le journal des échanges	Fecha para el registro de intercambios
 Defines, changes or deletes a role of the parts server (administrators only)	Definiert, ändert oder löscht eine Rolle des Artikelservers (nur Administratoren)	Définit, modifie ou supprime un rôle du serveur d'articles (administrateurs uniquement)	Define, modifica o elimina un rol del servidor de artículos (solo administradores)
@@ -141,6 +142,7 @@ Macro library file (JSON, exported by the editor)	Makrobibliothek-Datei (JSON, v
 Macro library file (JSON; created if missing)	Makrobibliotheksdatei (JSON; wird angelegt, wenn sie fehlt)	Fichier de bibliothèque de macros (JSON ; créé s'il manque)	Archivo de biblioteca de macros (JSON; se crea si falta)
 Macro {} is a page macro	Makro {} ist ein Seitenmakro	La macro {} est une macro de page	La macro {} es una macro de página
 Macro {} is a window macro	Makro {} ist ein Fenstermakro	La macro {} est une macro de fenêtre	La macro {} es una macro de ventana
+Makes a title block of the project from a DXF or DWG file (as title_block_from_dxf, which takes the content of a DXF file)	Erstellt ein Schriftfeld des Projekts aus einer DXF- oder DWG-Datei (wie title_block_from_dxf, das den Inhalt einer DXF-Datei nimmt)	Crée un cartouche du projet à partir d'un fichier DXF ou DWG (comme title_block_from_dxf, qui prend le contenu d'un fichier DXF)	Crea un cajetín del proyecto a partir de un archivo DXF o DWG (como title_block_from_dxf, que toma el contenido de un archivo DXF)
 Manufacturer (wildcards); default * (everything)	Hersteller (Platzhalter); Standard * (alles)	Fabricant (jokers) ; par défaut * (tout)	Fabricante (comodines); por defecto * (todo)
 Manufacturer whose parts a manufacturer user maintains	Hersteller, dessen Artikel ein Hersteller-Benutzer pflegt	Fabricant dont un utilisateur fabricant gère les articles	Fabricante cuyos artículos mantiene un usuario fabricante
 Maximum number of hits (default 50)	Höchstzahl an Treffern (Standard 50)	Nombre maximal de résultats (50 par défaut)	Número máximo de resultados (50 por defecto)
