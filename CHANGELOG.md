@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Plug tag once per row** (#410): plug pins and sockets of one plug placed side by
+  side in a row (same tag, at most 20 mm apart) show the plug tag only at the first of
+  them, like the terminals of a strip; before, every pin and socket wrote it and the tags
+  ran into each other.
 - **Wire processing machine formats:** the wire processing list of a harness is also
   exported for Komax (`wire_komax`, CSV), Schleuniger (`wire_schleuniger`, XML) and
   Rittal Wire Terminal (`wire_rittal`, CSV): one wire per row in processing order with
