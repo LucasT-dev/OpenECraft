@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **A folder of EPLAN macros into the symbol library** (#398): `import_eplan_symbols
+  --path <folder>` without `--part` imports every window macro (`.ema`) below the folder
+  into the project's symbol library, with one report per file (symbols added, the
+  report of each representation, or why the file was not read). The symbol library holds
+  no 3D models: a 3D window macro imported on its own gives its model to the project
+  part named with `--part` (`import_eplan_symbols --path relay_3D.ema --part ACME.RELAY`);
+  without one its size and triangles are reported.
 - **Workspaces per monitor setup:** the places of the main window, the windows of panes
   and the windows of projects (position, size, maximized) and the arrangement of the
   panes are kept in one JSON file per setup of the monitors (`workspaces` folder of the
