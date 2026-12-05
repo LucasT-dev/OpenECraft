@@ -5,6 +5,16 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Narrow lettering in title blocks** (#420): texts of title blocks and drawn report
+  forms have a width factor like the texts of the pages (0.8: the narrow lettering of
+  CAD title blocks), drawn so on screen and in the SVG, PDF and DXF / DWG exports, in
+  the form editor's *Width factor* and as `width_factor` of `set_title_block`. The
+  maximum width of a text measured its value with an estimate narrower than the
+  letters the exports draw (`DRAWING SCALE` at 1.5 mm: 12.1 mm estimated, 15.7 mm
+  drawn), so capitals ran over their field; it now takes the widths of the letters as
+  the PDF and SVG exports draw them (Helvetica-Bold for bold texts), with the width
+  factor. Title blocks imported from EPR files no longer keep a tenth of a field free
+  for the old estimate.
 - **Plain holes are through holes in the drilling pattern** (#417): a hole of a plain
   diameter (`Mounting holes: Ø6: …`, an EPLAN drilling position of type 1) where the
   plate takes tapped holes was listed as *Tapped hole* with an empty thread, and as
