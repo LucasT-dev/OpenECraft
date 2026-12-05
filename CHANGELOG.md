@@ -5,6 +5,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Plain holes are through holes in the drilling pattern** (#417): a hole of a plain
+  diameter (`Mounting holes: Ø6: …`, an EPLAN drilling position of type 1) where the
+  plate takes tapped holes was listed as *Tapped hole* with an empty thread, and as
+  `Drill + tap` in the NC data (CSV), although it is only drilled. The drilling pattern
+  report and page now call it *Through hole*, the NC data `Drill` and the enclosure
+  configurator export `through`.
 - **Paste on another page at the same place** (#413): elements copied or cut on one
   page and pasted on another went to the pointer or the last point clicked, so a
   circuit moved to another page lost its place in the columns and rows. On another
