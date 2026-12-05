@@ -40,7 +40,7 @@ in the app storage (desktop) / local storage (browser).
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved, priced as included).
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
-  right, front, EMC, service space), mounting holes with thread, door and face cutouts
+  right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the
   front view, a turn and a corner radius: table and preview in the tab, text form
   `197 x 141 @ 0/-6.5 R3 15°; Ø16 @ 80/60`), power loss, how far an accessory sticks out, fastening, faces, collision class and
@@ -131,7 +131,12 @@ the device. Floor-standing parts stand upright on the floor of a room.
   position or a hole larger than a screw is a cutout of the part, with its place and
   turn (an HMI panel's `197 x 141`, 6.5 mm above the middle of its front); the drilling
   records are kept with the part as they are (their subtype and third dimension are not
-  interpreted yet). EPLAN's rail data (snap height, centre offset) or a text naming the rail
+  interpreted yet). Of the further drilling patterns a part lists (each with its own
+  offset), the first of cutouts only is the part's **front cutout**, the opening in the
+  door in front of it on the mounting plate (the front of a circuit breaker); the others
+  (rear connection, turned by 90°, further cutouts) are kept with the part's mounting
+  data as its other drilling patterns.
+  EPLAN's rail data (snap height, centre offset) or a text naming the rail
   (*DIN rail*, *Hutschiene*, *TS 35*, *TS 15*, *35 x 15*, *G 32*) make the part one for
   a mounting rail of that size (*Mounting rail 35 mm*).
 - **EDZ** (EPLAN Data Portal archives, 7-Zip or ZIP as ABB publishes them): the parts XML inside is read as above,

@@ -50,7 +50,7 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   liste sous l'ensemble (ensembles imbriqués résolus, prix considéré comme inclus).
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
-  découpes de porte et de face (plusieurs par article, chacune ronde ou rectangulaire
+  découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
   avec son centre à partir du milieu de la vue de face, une rotation et un rayon de
   coin : tableau et aperçu dans l'onglet, forme textuelle
   `197 x 141 @ 0/-6.5 R3 15°; Ø16 @ 80/60`), puissance dissipée, dépassement d'un
@@ -155,7 +155,13 @@ pièce.
   est une découpe de l'article, avec sa place et sa rotation (le `197 x 141` d'un pupitre
   IHM, 6,5 mm au-dessus du milieu de sa face avant) ; les enregistrements de perçage sont
   conservés tels quels avec l'article (leur sous-type et leur troisième dimension ne sont
-  pas encore interprétés). Les données de rail d'EPLAN (hauteur d'encliquetage, décalage
+  pas encore interprétés). Parmi les autres plans de perçage qu'un article énumère
+  (chacun avec son propre décalage), le premier fait de découpes seulement est la
+  **découpe frontale** de l'article, l'ouverture dans la porte devant lui sur la plaque
+  de montage (la face avant d'un disjoncteur) ; les autres (raccordement arrière, tourné
+  de 90°, autres découpes) sont conservés dans ses données de montage comme ses autres
+  plans de perçage.
+  Les données de rail d'EPLAN (hauteur d'encliquetage, décalage
   du centre) ou un texte nommant le rail
   (*DIN rail*, *Hutschiene*, *TS 35*, *TS 15*, *35 x 15*, *G 32*) font de l'article un
   article pour un rail de montage de cette taille (*Rail de montage 35 mm*).

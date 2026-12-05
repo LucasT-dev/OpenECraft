@@ -5,6 +5,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Every drilling pattern of an EPLAN part, front cutouts of plate devices** (#417):
+  the EPLAN parts reader took only the part's own drilling pattern. It now reads every
+  `constructionPosition` with its offset: the first further pattern of cutouts only is
+  the part's front cutout (`front_cutouts`, part data `Front cutout`), the others (rear
+  connection, turned by 90°, further cutouts) are kept in its mounting data
+  (`patterns`), also when their definitions are in files of their own beside the parts
+  XML. A device on the mounting plate whose part has a front cutout gets it in the door
+  in front of it, so `drilling_pattern`, `machining_plan --face door` and `cnc_program`
+  of the door include the front of a circuit breaker on the plate (not for an assembly,
+  which has no door), and the manufacturing checks cover them also in a door with
+  nothing mounted in it; a part's door cutout stays its cutout when it is mounted in the
+  door. The part editor draws the front cutouts in its preview and has a table of them.
 - **EPLAN connection symbols in window macros** (#419): T-nodes, angles and double
   junctions of an EPLAN window macro become T-junctions, corners and crossings of the
   page, interruption points the interruption point symbol with their name (turned
