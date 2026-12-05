@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Object snaps and a spatial index per page:** *Edit > Object snap* snaps the pointer to
+  endpoints, midpoints, intersections, perpendicular feet, tangent points and centres of
+  wires, lines, polylines, circles, arcs and the connection points of symbols, with a marker
+  and the name of the snap at the pointer (perpendicular and tangent start from the last
+  point of the wire or graphic being drawn); a symbol being placed or a part dragged in
+  keeps the snap of its connection points and the grid. Selecting and snapping look only
+  at the items near the pointer through an R-tree of the page, so both stay under 1 ms on
+  a page of 50,000 objects.
 - **Command line (roadmap 1.17):** the status bar has a command line (Ctrl+Shift+K or
   Home › Find › Command line). Type the name of any command of the editor or of a plugin
   (`save_as`, `zoom in`, `align_items`) or a short alias (`l` line, `rec` rectangle, `c` circle, `m` move, `sa`
