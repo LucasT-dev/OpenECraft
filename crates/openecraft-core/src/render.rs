@@ -107,6 +107,7 @@ mod interruption;
 pub mod jumps;
 mod part_picture;
 mod pin_labels;
+mod bar_drawing;
 mod report_graphics;
 
 pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};

@@ -5,6 +5,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Drawing of the copper bars** (#421): the new report *Copper bars* (`copper_bars`)
+  lists the copper bars with profile, count, developed length, bends, holes, slotted
+  holes and problems. On a report page it is drawn for the workshop, two bars a page:
+  the flat pattern of each bar with its outline, bend lines, holes and slots with their
+  sizes, dimensioned from the start of the bar and from its lower edge, the bent shape
+  with the outer length of each segment, and the bends with angle, direction, radius and
+  place in their bending order; a report form without `graphic` shows the list. Like
+  every report page it is in the PDF and DXF exports; a page output to another project
+  draws the bars of the project it comes from.
 - **EPLAN symbol definitions from a project export** (#398): given an EPLAN project
   export (PXF, known by its content whatever its extension), `import_eplan_symbols
   --path <export.epj>` reads the symbols of the symbol libraries it carries and adds
