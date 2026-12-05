@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Project description on several lines** (#420): `{project.description}` joined the
+  lines of the project description into one, while `{page.description}` and
+  `{prop:project.description}` kept them. It now keeps them too, so a job title of
+  site, board and tag stands on three lines in a title block, a drawn form or a
+  special text. A cell sized for one line takes the new `{project.description.line}`,
+  which joins the lines as `{project.description}` did before: change own title
+  blocks whose description cell has room for one line only.
 - **Copper bars with hole patterns and slots** (#421): a hole of a copper bar has a place
   across the bar as well as along its segment, and may be a slot, so bolted joints with
   two or four holes across a wide bar and slots for adjustment can be entered
