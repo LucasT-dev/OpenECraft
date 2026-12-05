@@ -5,6 +5,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Wires between two points of one device** (#404): a wire from one connection point
+  of a device to another of the same device (a link between two auxiliary contacts of a
+  contactor, `-K1:53` – `-K1:83`) was left out of the panel wiring. It is now routed
+  like any other wire, with its length, in the panel wiring report, the wiring
+  checklist and the wire list (once, also where the schematic runs from the one point
+  to the other and back); the 3D routing leaves it out and the 3D views draw it only
+  when it is selected. Wires between two devices on one item (the coils of a valve
+  terminal) are still laid and drawn in 3D. Only the same point drawn twice and points
+  bridged inside the symbol stay without a wire.
 - **Multi-pole single-line EPLAN macros** (#418): a single-line placement names one
   connection designation per pole and side (`1;2;3;4;5;6` for three poles) on the two
   points its symbol draws. With a definition `user:eplan-lib:LIBRARY:NUMBER:VARIANT` of
