@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Maker's enclosure models with fixing lugs** (#405): the 3D model of a maker's
+  enclosure part was used only when it had the enclosure's size within 2 %, so a
+  wall-mounted enclosure whose model includes its fixing lugs, hinges or lock showed
+  plain walls. A model larger than the enclosure is now used when its body (found by its
+  outer walls) has the enclosure's size: moved so that the body lines up with the
+  enclosure, never scaled. A model of another size is still not used: the check
+  *Maker's enclosure models* warns, and the answer of `add_enclosure` / `set_enclosure`
+  says so (`model_not_used`: both sizes).
 - **Parts files stay off the public parts server** (#402): the command line and the MCP
   server read the public parts server when no server is given, but no longer send
   changes there. `parts_import`, `parts_save`, `parts_attach`, the catalog, user and
