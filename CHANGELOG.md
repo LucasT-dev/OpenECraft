@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Multi-pole single-line EPLAN macros** (#418): a single-line placement names one
+  connection designation per pole and side (`1;2;3;4;5;6` for three poles) on the two
+  points its symbol draws. With a definition `user:eplan-lib:LIBRARY:NUMBER:VARIANT` of
+  the two points it is no longer refused for a different pin count: every point gets one
+  pin per pole in the order of the designations (`1` top, `2` bottom, `3` top, …), so
+  one definition serves every pole count. The designations of the pins on one point are
+  written once, as `1/3/5`, instead of on top of each other (on every symbol), and are
+  placed together (Property placement shows one row for them).
 - **Connection point fields wide enough** (#409): the *Connection points* of the
   Properties pane showed every designation in a field two characters wide, so `X4.24V`
   or `X2:15` were cut off. A symbol with one connection point (a device connection
