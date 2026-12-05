@@ -5,6 +5,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Command line (roadmap 1.17):** the status bar has a command line (Ctrl+Shift+K or
+  Home › Find › Command line). Type the name of any command of the editor or of a plugin
+  (`save_as`, `zoom in`, `align_items`) or a short alias (`l` line, `rec` rectangle, `c` circle, `m` move, `sa`
+  save, `u` undo, and more) or a word of its title in your language, and press Enter;
+  the best match is shown while you type, Esc clears. Typed points of the status bar
+  also take a length and an angle: `@50<30` is 50 mm from the last point at 30 degrees,
+  counter-clockwise from the right. Window selection (drag from left to right: items
+  inside) and crossing selection (from right to left: items touched) were already in the
+  page editor and are covered by more tests. Still open: dynamic input at the cursor.
 - **Arrow keys in the ribbon:** with the key tips on (Alt or F10), the left and right
   arrow keys move through every ribbon tab, wrapping around at the ends.
 - **Add pane in the pane menu:** the three-dot menu of a pane lists the closed panes
