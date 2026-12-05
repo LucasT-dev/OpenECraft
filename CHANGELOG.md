@@ -5,6 +5,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Symbols from a picture** (#423): *From image…* in the symbol editor makes a user
+  symbol of a PNG or JPEG picture, or of the lines, shapes and texts of an SVG drawing,
+  40 mm wide with its top left corner as the insertion point; its connection points are
+  then set in the editor. The command `create_symbol_from_image` (command line, MCP)
+  does the same with a width and height in mm, named connection points
+  (`VIN:0,8;GND:40,8`) and a library.
 - **Plot frames with strips on all sides** (#420): a plot frame can repeat its row
   labels right of the drawing area and its column labels below it, above the title
   block (*Row labels also on the right*, *Column labels also at the bottom*), and keep
