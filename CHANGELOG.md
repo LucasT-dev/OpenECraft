@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Missing 3D macros are reported** (#398): a 3D macro a part of an EPLAN parts XML
+  file names (`P_ARTICLE_MACRO`) that is not found next to the file, or that has a name
+  found more than once, is reported in the part's EPLAN diagnostics (import dialog,
+  `import_eplan_symbols`, `parts_import`) like a missing 2D macro, instead of being
+  skipped without a word. A note on the 3D macro of a part with a 2D macro is no longer
+  lost when the 2D macro is read. Such a note alone does not replace the representations
+  of the project's copy of the part, nor list the part among the devices of the Insert
+  center.
 - **A folder of EPLAN macros into the symbol library** (#398): `import_eplan_symbols
   --path <folder>` without `--part` imports every window macro (`.ema`) below the folder
   into the project's symbol library, with one report per file (symbols added, the
