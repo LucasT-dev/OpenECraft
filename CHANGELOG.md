@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Paste on another page at the same place** (#413): elements copied or cut on one
+  page and pasted on another went to the pointer or the last point clicked, so a
+  circuit moved to another page lost its place in the columns and rows. On another
+  page Paste now puts them at the coordinates they had, as long as they and the
+  graphics of their symbols lie in the drawing area of the page; on their own page, on
+  a page that already holds them at that place, or when they do not fit, they go to
+  the pointer as before.
 - **Maker's enclosure models with fixing lugs** (#405): the 3D model of a maker's
   enclosure part was used only when it had the enclosure's size within 2 %, so a
   wall-mounted enclosure whose model includes its fixing lugs, hinges or lock showed
