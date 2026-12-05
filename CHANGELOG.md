@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Faster 3D view of large layouts:** both the processor and the graphics card draw
+  only the equipment in view, and a click searches only it for what it picks; zoomed out
+  on 10,000 boxes the processor drawing takes about 11 ms instead of 420 ms. Nothing
+  looks different.
 - **PLCnext export:** *File › Export* writes the PLC points as global variables of a
   PLCopen XML file (IEC 61131-10) with their `%IX` / `%QX` addresses, which Phoenix
   Contact PLCnext Engineer imports (exporter `plc_plcnext`); analog points have their
