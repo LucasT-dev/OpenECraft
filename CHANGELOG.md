@@ -51,6 +51,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Add pane in the pane menu:** the three-dot menu of a pane lists the closed panes
   (tools, navigators, Insert center, properties, layout panes), by area as in
   *View › Panes*, and adds the one picked as a tab beside the pane.
+- **The parts server's dashboard no longer runs out of memory:** opening the web page
+  read every part with its 2D and 3D models into memory to draw the dashboard, which a
+  database with large models could not afford; the server was stopped by the system
+  and the page answered with an error. The dashboard now counts the parts one at a
+  time.
 
 ## [0.1.5] - 2026-12-04
 
