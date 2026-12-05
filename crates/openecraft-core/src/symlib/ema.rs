@@ -9,6 +9,7 @@ use std::collections::{BTreeMap, BTreeSet};
 mod connections;
 pub use connections::Connections;
 mod contact;
+pub mod definitions;
 mod placeholder;
 pub use placeholder::Placeholder;
 mod transfer;
@@ -215,7 +216,7 @@ impl Reader<'_> {
         }
     }
 
-    fn graphic(&mut self, el: &Element, f: Frame) -> Option<Prim> {
+    fn graphic(el: &Element, f: Frame) -> Option<Prim> {
         let q = |k| xy(el.attribute(k)?);
         // PXF omits zero-valued positions, including the first or last point of a line.
         let local_point = |key| match el.attribute(key) {
@@ -564,7 +565,7 @@ impl Reader<'_> {
             "O26" | "O4" | "MacroVariant" => (),
             tag if tag.starts_with('P') || tag == "S40x1201" || tag == "S61x183" => return Ok(()),
             _ => {
-                if let Some(g) = self.graphic(el, f) {
+                if let Some(g) = Self::graphic(el, f) {
                     if el.attribute("A406") == Some("1") {
                         return Ok(());
                     }

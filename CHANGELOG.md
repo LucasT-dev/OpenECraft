@@ -5,6 +5,21 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **EPLAN symbol definitions from a project export** (#398): given an EPLAN project
+  export (PXF, known by its content whatever its extension), `import_eplan_symbols
+  --path <export.epj>` reads the symbols of the symbol libraries it carries and adds
+  them as the definitions `user:eplan-lib:LIBRARY:NUMBER:VARIANT` that give the
+  placements of window macros their connection points: the connection points with
+  their directions and the graphics of each variant, Y down. `--symbols` names the
+  symbols (`IEC_symbol/20/0`, `SPECIAL/70` for all variants); without it the tool reads
+  the masters its parts' macros could not map that the project has no definition of,
+  so definitions drawn by hand stay, and with `--refresh` also the project's
+  definitions. A definition of the same key is replaced, so a changed library symbol
+  is refreshed (the command `merge_symbol_definitions` adds it under a new key
+  instead), and the result names the replaced keys. The drawing plugin's command
+  `import_eplan_symbol_definitions` does the same with the text of the export, so the
+  editor and other plugin hosts can run it. Only the symbols asked for are parsed: a
+  project export of 400 MB is read without a tree of the whole file.
 - **Every drilling pattern of an EPLAN part, front cutouts of plate devices** (#417):
   the EPLAN parts reader took only the part's own drilling pattern. It now reads every
   `constructionPosition` with its offset: the first further pattern of cutouts only is
