@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Parts files stay off the public parts server** (#402): the command line and the MCP
+  server read the public parts server when no server is given, but no longer send
+  changes there. `parts_import`, `parts_save`, `parts_attach`, the catalog, user and
+  access tools and the other writing parts tools need a server named with `--server`,
+  `OPENECRAFT_SERVER` or `parts_connect --url`; without one they stop before anything
+  is sent and say so. Sign-in data (`--token`, `parts_connect` with a user and password
+  or a token) are not sent to the preset server either.
 - **Fuse disconnection times within their curves** (#400): far beyond its band a gG
   or aM fuse got an extrapolated disconnection time of nanoseconds (2.7e-9 s for a
   10 A gG fuse at 4 kA). The bands of the fuses now end at 4 ms, the time the
