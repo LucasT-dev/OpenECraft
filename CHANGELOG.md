@@ -5,6 +5,27 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **Workspaces per monitor setup:** the places of the main window, the windows of panes
+  and the windows of projects (position, size, maximized) and the arrangement of the
+  panes are kept in one JSON file per setup of the monitors (`workspaces` folder of the
+  data of the app), as you move them. When a monitor is unplugged or plugged in again,
+  the file of the new setup comes back by itself, with its windows brought onto a monitor
+  that exists; the workspace, the ribbon and the navigator tab stay as they are.
+  Desktop only, and only where the system lists its monitors (Windows so far); the
+  places of dialogs are not kept.
+- **Several projects open at once:** *File › Open › Open project in new window…* and
+  *View › New project in new window* open a project in a window of its own beside the
+  open ones; each window names its project (and marks unsaved changes with a star), the
+  page of the first project stays in the main window. The panes without a project of
+  their own (navigator, properties, tools) show the project of the window in front, a
+  pane moved into a project's window belongs to it. Closing a window closes its project;
+  with unsaved changes the window stays and says so. Desktop only: the browser has one
+  window and keeps one project.
+- **Page in a window of its own:** *View › Page in new window* (or the pane menu of the
+  page tab) shows the page in a window with its own ribbon, to move to another monitor;
+  every command works there and edits stay in step with the main window, which keeps
+  the start page when the page was its only document. *Page back to main window* (or
+  closing the window) puts it back. Dragging a tab out of the window is not done yet.
 - **Wires between two points of one device** (#404): a wire from one connection point
   of a device to another of the same device (a link between two auxiliary contacts of a
   contactor, `-K1:53` – `-K1:83`) was left out of the panel wiring. It is now routed
