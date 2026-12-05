@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.6] - unreleased
 
+- **PLCnext export:** *File › Export* writes the PLC points as global variables of a
+  PLCopen XML file (IEC 61131-10) with their `%IX` / `%QX` addresses, which Phoenix
+  Contact PLCnext Engineer imports (exporter `plc_plcnext`); analog points have their
+  data type, an elementary one of PLCopen or else a derived type of that name.
 - **Object snaps and a spatial index per page:** *Edit > Object snap* snaps the pointer to
   endpoints, midpoints, intersections, perpendicular feet, tangent points and centres of
   wires, lines, polylines, circles, arcs and the connection points of symbols, with a marker
