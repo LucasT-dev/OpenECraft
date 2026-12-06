@@ -93,6 +93,15 @@ fn a_database_folder_of_a_develop_build_is_refused_with_its_backup() {
     std::fs::write(dir.join("project.oecdb"), b"x").unwrap();
     let error = ProjectFolder::open(&manifest).err().unwrap();
     assert!(error.contains("project.oecdb") && error.contains(&format!("{}.split.bak", dir.display())), "{error}");
+    // The layout of a folder with library files is another one: a stray database file does not matter.
+    assert_ne!(FOLDER_LAYOUT, DB_LAYOUT);
+    std::fs::write(&manifest, format!("{{\"layout\": {FOLDER_LAYOUT}}}")).unwrap();
+    assert!(ProjectFolder::open(&manifest).is_ok());
+    // Without its database the develop layout is still none this version writes.
+    std::fs::write(&manifest, format!("{{\"layout\": {DB_LAYOUT}}}")).unwrap();
+    std::fs::remove_file(dir.join("project.oecdb")).unwrap();
+    let error = ProjectFolder::open(&manifest).err().unwrap();
+    assert!(error.contains(&format!("file layout {DB_LAYOUT}")), "{error}");
     let _ = std::fs::remove_dir_all(&base);
 }
 
@@ -547,7 +556,7 @@ fn a_folder_with_library_files_needs_the_newer_layout() {
     let prj = with_items();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     assert_eq!(folder.manifest.layout, FOLDER_LAYOUT);
-    assert_eq!(storage::LAYOUT, 1, "the split and archive formats keep their version");
+    const { assert!(FOLDER_LAYOUT > storage::LAYOUT, "the library files need a version the split and archive formats do not have") };
     let path = dir.join(format!("{}.oecproj", file_stem(&prj.info.name)));
     // A folder written before the library files is still read and gets the new version with them.
     without_library(&dir, &prj);
@@ -761,6 +770,20 @@ fn a_save_after_a_failed_open_keeps_the_half_merged_file() {
     assert_eq!(std::fs::read_to_string(&page).unwrap(), merged);
     assert_eq!(std::fs::read_to_string(dir.join(INDEX_FILE)).unwrap(), "{");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_project_is_kept_in_the_computers_record_by_the_id_of_its_folder() {
+    let dir = temp_dir("project-key");
+    ProjectFolder::create(&dir.join("a"), &demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("a")).unwrap().flatten().map(|e| e.path()).find(|p| is_manifest(p)).unwrap();
+    let id = ProjectFolder::open(&manifest).unwrap().manifest.id;
+    assert_eq!(project_key(&manifest), Some(id));
+    // Split projects and folders not readable here share one key: a counter per client.
+    assert_eq!(project_key(Path::new("clone/plant.oecp")).as_deref(), Some(SHARED_KEY));
+    assert_eq!(project_key(Path::new("plant.oecproj")).as_deref(), Some(SHARED_KEY));
+    assert_eq!(project_key(Path::new("plant.oec")), None);
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

@@ -86,6 +86,19 @@ pub fn is_manifest(path: &Path) -> bool {
     path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(EXT))
 }
 
+/// What the computer's record of working copies keys the project at `path` by
+/// ([`crate::working_copy::Computer`]): the ID of a project folder, which follows it
+/// through copies, moves and reclones; none for a single project file. A split project
+/// names no ID (nor does a folder whose manifest cannot be read, as in the browser):
+/// all of them share one key, so two clones of one on a computer never give an id twice.
+pub fn project_key(path: &Path) -> Option<String> {
+    let id = is_manifest(path).then(|| ProjectFolder::open(path).ok().map(|f| f.manifest.id)).flatten().filter(|id| !id.is_empty());
+    id.or_else(|| (is_manifest(path) || super::split_folder::is_index(path)).then(|| SHARED_KEY.to_string()))
+}
+
+/// The key of the projects that name no ID ([`project_key`]).
+pub const SHARED_KEY: &str = "*";
+
 /// Where a project folder saved as `chosen` goes: there, if the folder is empty or holds
 /// a project folder already, otherwise into a new folder named like the file.
 pub fn place(chosen: &Path) -> PathBuf {
@@ -163,13 +176,14 @@ impl ProjectFolder {
         let bytes = std::fs::read(manifest).map_err(|e| cannot_read(manifest, &e))?;
         integrity::check_file(&manifest.file_name().unwrap_or_default().to_string_lossy(), &bytes).map_err(|e| integrity::with_backup(folder_of(manifest), e))?;
         let data: Manifest = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
+        // A layout the folder format never had: the database folder of a develop build.
         if data.layout == DB_LAYOUT && folder_of(manifest).join("project.oecdb").exists() {
             let dir = folder_of(manifest);
             let mut bak = dir.as_os_str().to_os_string();
             bak.push(".split.bak");
             return Err(tr_fmt!("{} holds its project in project.oecdb, which this version no longer reads. The JSON files from before the conversion are in {}.", dir.display(), PathBuf::from(bak).display()));
         }
-        if data.layout > FOLDER_LAYOUT {
+        if data.layout > FOLDER_LAYOUT || data.layout == DB_LAYOUT {
             return Err(tr_fmt!("The project was written by a newer version (file layout {})", data.layout));
         }
         Ok(ProjectFolder { manifest_path: manifest.to_path_buf(), manifest: data })
@@ -638,10 +652,12 @@ fn read_rows(dir: &Path, files: &mut Files, seen: &mut Seen) -> Result<(), Strin
     Ok(())
 }
 
-/// Version of the folder format: 2 once `library/` holds files (an older version
-/// would ignore them and overwrite their items with stale ones); `storage::LAYOUT`,
-/// which the split and archive formats of released versions share, stays 1.
-const FOLDER_LAYOUT: u32 = 2;
+/// Version of the folder format: `storage::LAYOUT`, which the split and archive formats
+/// share, and a higher one once `library/` holds files (an older version would ignore
+/// them and overwrite their items with stale ones). Layout 1 had no library files, 2 had
+/// them before the client files of `storage::LAYOUT` 2 (roadmap 3.28); 3 is
+/// [`DB_LAYOUT`], so a folder with library files is 4.
+const FOLDER_LAYOUT: u32 = 4;
 
 fn layout_of<'a>(names: impl IntoIterator<Item = &'a String>) -> u32 {
     if names.into_iter().any(|n| library::is_file(n)) { FOLDER_LAYOUT } else { storage::LAYOUT }
