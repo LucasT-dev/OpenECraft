@@ -978,6 +978,53 @@ fn the_cable_text_guard_counts_tuple_assignments_and_every_change_of_the_string(
     assert_eq!(writes("let t = (w.cable, w.core);\nf(w.cable, 1);\nif (a.cable, b) == c {}\nmatch (w.cable, x) {}"), 0);
 }
 
+/// The ratchet of the device texts of the harnesses and the cable accessories
+/// (`harness_text.txt`, plan 2.2b PR 3): the device of a harness end (`End::device`) and the end
+/// of a cable accessory (`Accessory::at`) are derived from the name rows of their devices, set
+/// through `End::set_device` and `Accessory::set_at`; assignments, `&mut x.device` / `&mut x.at`
+/// (an egui text field) and `clear()` are counted per file, in the files that reach the ends or the
+/// accessories ([`reaches_harness_holders`]), as the names are common. The connectors and connection
+/// points of a harness are `DeviceText`s, whose text is private.
+const HARNESS_TEXT_WRITES: &str = include_str!("harness_text.txt");
+
+/// Whether a source text reaches the ends of a harness or the accessories of a field cable:
+/// `.ends`, `.accessories`, `harness::End` or `field::Accessory` as a whole name.
+fn reaches_harness_holders(text: &str) -> bool {
+    [".ends", ".accessories", "harness::End", "field::Accessory"]
+        .iter()
+        .any(|name| text.match_indices(name).any(|(i, _)| !text[i + name.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')))
+}
+
+#[test]
+fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .filter_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            reaches_harness_holders(&text).then(|| (display(&p), field_text_writes(&text, ".device", true) + field_text_writes(&text, ".at", true)))
+        })
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES));
+    assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_harness_text_guard_counts_writes_and_borrows() {
+    assert_eq!(field_text_writes("e.at = x;\nif a.at == b {}\nlet d = &mut e.at;\nf.at.clear();\ng.device = y;", ".at", true), 3);
+    assert_eq!(field_text_writes("e.device = x;\nif a.device == b {}\nlet d = &mut e.device;\nf.device.clear();\ng.device_ref = r;", ".device", true), 3);
+}
+
+#[test]
+fn the_harness_text_guard_reads_the_files_that_reach_ends_or_accessories() {
+    assert!(reaches_harness_holders("for e in &mut h.ends {"));
+    assert!(reaches_harness_holders("prj.field.accessories.push(a);"));
+    assert!(reaches_harness_holders("fn f(e: &mut crate::model::harness::End) {}"));
+    assert!(!reaches_harness_holders("if s.ends_with(':') { gesture.at = p; }"));
+    assert!(!reaches_harness_holders("use openecraft_parts::field::AccessoryKind;"));
+}
+
 /// The ratchet of the query form of reports (`reads_everything.txt`): a built-in report
 /// without `Report::reads` is wrapped and counts as reading everything. One that is not
 /// on the list fails the test, so does one on the list that declares its reads now.

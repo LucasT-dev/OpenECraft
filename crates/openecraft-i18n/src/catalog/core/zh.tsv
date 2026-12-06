@@ -20,6 +20,7 @@
 9 · Electrical room	9 · 电气室
 A device tag must not be empty	设备标识不能为空
 A let line is a variable, not an element	let 行是变量，不是元素
+A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
@@ -414,7 +415,7 @@ Device group {}: {} is not in the schematic	设备组 {}：{} 不在原理图中
 Device list	设备列表
 Device marker	设备标牌
 Device model {}: the symbols or the paths are missing	设备模型 {}：缺少符号或路径
-Device tag {} must not contain blanks or the separators ; | ,	设备标识 {} 不能包含空格或分隔符 ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 不能包含空格或分隔符 ; | , :
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} already exists	设备 {} 已存在
 Device {} does not exist	设备 {} 不存在
@@ -702,6 +703,7 @@ Hand	手动
 Hardware version	硬件版本
 Harness nailboard drawing to scale (SVG)	按比例绘制的线束钉板图 (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	线束 {}：连接 {} – {} 在原理图中不存在
+Harnesses and cable accessories bound to the device of their tag	线束和电缆附件已关联到其标识符对应的设备
 Hazardous area zone	危险区域
 Heat exchanger	换热器
 Heater	加热器

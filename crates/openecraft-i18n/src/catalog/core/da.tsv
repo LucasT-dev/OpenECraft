@@ -23,6 +23,7 @@
 9 · Electrical room	9 · Elrum
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
+A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
@@ -431,7 +432,7 @@ Device group {}: {} is not in the schematic	Enhedsgruppe {}: {} er ikke i diagra
 Device list	Enhedsliste
 Device marker	Enhedsskilt
 Device model {}: the symbols or the paths are missing	Enhedsmodel {}: symbolerne eller stierne mangler
-Device tag {} must not contain blanks or the separators ; | ,	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | ,
+Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | , :
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} already exists	Enheden {} findes allerede
 Device {} does not exist	Enheden {} findes ikke
@@ -725,6 +726,7 @@ Hand	Hånd
 Hardware version	Hardwareversion
 Harness nailboard drawing to scale (SVG)	Sømbrætstegning af ledningsnet i målestok (SVG)
 Harness {}: connection {} – {} does not exist in the schematic	Ledningsnet {}: Forbindelsen {} – {} findes ikke i diagrammet
+Harnesses and cable accessories bound to the device of their tag	Ledningsnet og kabeltilbehør bundet til enheden for deres betegnelse
 Harnesses in 3D (SolidCraft)	Kabelbundter i 3D (SolidCraft)
 Hazardous area zone	Ex-zone
 Heat exchanger	Varmeveksler
