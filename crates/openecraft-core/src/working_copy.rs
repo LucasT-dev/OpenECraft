@@ -18,6 +18,7 @@
 //! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
 //! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
 
+use crate::fsys::{FileSystem, Native};
 use crate::model::Project;
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
@@ -117,11 +118,11 @@ impl Computer {
     /// cannot be read is an error and stays as it is.
     pub fn load(path: &Path) -> Result<Computer, String> {
         let _lock = lock(path)?;
-        match std::fs::read(path) {
+        match Native.read(path) {
             Ok(bytes) => match Computer::parse(Some(&bytes)) {
                 Some(computer) => return Ok(computer),
                 None => {
-                    let _ = std::fs::rename(path, path.with_extension("json.damaged"));
+                    let _ = Native.rename(path, &path.with_extension("json.damaged"));
                 }
             },
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
@@ -141,7 +142,7 @@ impl Computer {
 
     /// [`Computer::save`] with the lock taken.
     fn write(&self, path: &Path) -> Result<(), String> {
-        let stored = match std::fs::read(path) {
+        let stored = match Native.read(path) {
             Ok(bytes) => Some(bytes),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
             Err(e) => return Err(openecraft_i18n::tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
@@ -149,7 +150,7 @@ impl Computer {
         let content = self.merged(stored.as_deref());
         // A temporary file of this process: another one writing at the same time has its own.
         let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
-        std::fs::write(&tmp, content).and_then(|()| std::fs::rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
+        Native.write(&tmp, &content).and_then(|()| Native.rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
     }
 }
 
@@ -159,14 +160,12 @@ fn cannot_write(path: &Path, e: &std::io::Error) -> String {
 
 /// Holds the lock of the record at `path` while it lives: the programs of a computer
 /// read, merge and write it one after the other.
-fn lock(path: &Path) -> Result<std::fs::File, String> {
+fn lock(path: &Path) -> Result<Box<dyn Send>, String> {
     let file = path.with_extension("json.lock");
     if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| cannot_write(&file, &e))?;
+        Native.create_dir_all(dir).map_err(|e| cannot_write(&file, &e))?;
     }
-    let lock = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(&file).map_err(|e| cannot_write(&file, &e))?;
-    lock.lock().map_err(|e| cannot_write(&file, &e))?;
-    Ok(lock)
+    Native.hold(&file).map_err(|e| cannot_write(&file, &e))
 }
 
 /// A random number (the seed of the hash maps of this process, which differs from map
@@ -317,7 +316,7 @@ pub fn install_file(path: Option<std::path::PathBuf>) -> Result<(), String> {
     match (path, loaded) {
         (Some(path), Some(Ok(computer))) => {
             let read = path.clone();
-            install(computer, Some(Store { read: Box::new(move || std::fs::read(&read).ok()), write: Box::new(move |c| c.save(&path)) }));
+            install(computer, Some(Store { read: Box::new(move || Native.read(&read).ok()), write: Box::new(move |c| c.save(&path)) }));
             Ok(())
         }
         (_, loaded) => {
