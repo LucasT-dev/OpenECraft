@@ -94,15 +94,34 @@ impl Project {
         }
     }
 
-    /// Calls `sym` with every symbol on a page and parked in an option, and `cable` with the text and
-    /// the reference of every wire, connection definition and cable definition there (the references
-    /// that name a device or a cable by id, [`crate::model::device_ref`]). The cables are looked up
-    /// once, and only when a holder asks.
-    fn each_ref_mut(&mut self, mut sym: impl FnMut(&crate::model::name_table::NameTable, &Cables, &mut crate::model::SymbolInst), mut cable: impl FnMut(&Cables, &mut String, &mut crate::model::device_ref::CableRef)) {
+    /// Calls `sym` with every symbol on a page and parked in an option, `cable` with the text and
+    /// the reference of every wire, connection definition and cable definition there, and `device`
+    /// with the text and the reference of every device of the cabinet layouts (enclosures and panel
+    /// items, their device and their owner): the references that name a device or a cable by id,
+    /// [`crate::model::device_ref`]. The cables are looked up once, and only when a holder asks.
+    fn each_ref_mut(
+        &mut self,
+        mut sym: impl FnMut(&crate::model::name_table::NameTable, &Cables, &mut crate::model::SymbolInst),
+        mut cable: impl FnMut(&Cables, &mut String, &mut crate::model::device_ref::CableRef),
+        mut device: impl FnMut(&crate::model::name_table::NameTable, &mut String, &mut crate::model::device_ref::DeviceRef),
+    ) {
         use crate::model::options::Item;
         let names = &self.names;
         let cables = Cables::of(&self.cables);
         self.pages.iter_mut().for_each(|pg| page_refs(pg, names, &cables, &mut sym, &mut cable));
+        let mut held = |text: &mut String, r: &mut crate::model::device_ref::DeviceRef| {
+            if !text.is_empty() || r.id().is_some() {
+                device(names, text, r);
+            }
+        };
+        for e in &mut self.layout.enclosures {
+            held(&mut e.device_tag, &mut e.device);
+            held(&mut e.owner_device, &mut e.owner);
+            for crate::model::panel::PanelItem { tag, device, owner_device, owner, .. } in &mut e.items {
+                held(tag, device);
+                held(owner_device, owner);
+            }
+        }
         for parked in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
             match &mut parked.item {
                 Item::Symbol(s) => sym(names, &cables, s),
@@ -115,11 +134,12 @@ impl Project {
         }
     }
 
-    /// Binds every symbol to the device of its tag (a cable symbol to the cable of its tag), and
-    /// every wire, connection definition and cable definition to the cable of its text: a tag that
-    /// has a row joins that device or cable, a reference that disagrees with its text (a copy from
-    /// another project, a text set without the setter) is looked up again. Texts without a row
-    /// stay unbound.
+    /// Binds every symbol to the device of its tag (a cable symbol to the cable of its tag), every
+    /// wire, connection definition and cable definition to the cable of its text, and every
+    /// enclosure and panel item to the device of each of its texts (its device and its owner): a
+    /// tag that has a row joins that device or cable, a reference that disagrees with its text (a
+    /// copy from another project, a text set without the setter) is looked up again. Texts without
+    /// a row stay unbound.
     pub fn bind_devices(&mut self) {
         self.each_ref_mut(
             |names, cables, s| {
@@ -142,12 +162,19 @@ impl Project {
                     *r = crate::model::device_ref::CableRef(cables.id_of(text));
                 }
             },
+            |names, text, r| {
+                if text.is_empty() {
+                    *r = Default::default();
+                } else if names.tag_of(r.0) != Some(text.as_str()) {
+                    *r = crate::model::device_ref::DeviceRef(names.get(text.as_str()).copied().unwrap_or(0));
+                }
+            },
         );
     }
 
-    /// Binds the symbols and cable holders that are not bound to the device or cable of their
-    /// text, if it has a row; the bound ones keep their id even when their text is behind the row
-    /// ([`Project::settle_device_refs`] brings it up).
+    /// Binds the symbols, cable holders and layout devices that are not bound to the device or
+    /// cable of their text, if it has a row; the bound ones keep their id even when their text is
+    /// behind the row ([`Project::settle_device_refs`] brings it up).
     pub fn bind_unbound_devices(&mut self) {
         self.each_ref_mut(
             |names, cables, s| {
@@ -167,6 +194,11 @@ impl Project {
                     *r = crate::model::device_ref::CableRef(cables.id_of(text));
                 }
             },
+            |names, text, r| {
+                if r.id().is_none() && !text.is_empty() {
+                    *r = crate::model::device_ref::DeviceRef(names.get(text.as_str()).copied().unwrap_or(0));
+                }
+            },
         );
     }
 
@@ -183,6 +215,7 @@ impl Project {
                 }
             },
             |_, _, _| {},
+            |_, _, _| {},
         );
     }
 
@@ -196,7 +229,8 @@ impl Project {
 
     /// Makes the text of every bound holder the tag of its device or cable: after the row of a
     /// device or a cable got another name, every symbol (a cable symbol also its `function.cable`
-    /// value), wire, connection definition and cable definition shows it without a text edit.
+    /// value), wire, connection definition, cable definition, enclosure and panel item shows it
+    /// without a text edit.
     pub fn refresh_device_tags(&mut self) {
         self.each_ref_mut(
             |names, cables, s| {
@@ -219,12 +253,19 @@ impl Project {
                     }
                 }
             },
+            |names, text, r| {
+                if let Some(tag) = r.id().and_then(|id| names.tag_of(id)) {
+                    if text != tag {
+                        *text = tag.to_string();
+                    }
+                }
+            },
         );
     }
 
-    /// Whether the symbols agree with their devices and the cable holders with their cables, in
-    /// one walk over the project: `(devices, cables)`.
-    pub fn refs_agree(&self) -> (bool, bool) {
+    /// Whether the symbols agree with their devices, the cable holders with their cables and the
+    /// layout devices with their devices, in one walk over the project: `(devices, cables, layout)`.
+    pub fn refs_agree(&self) -> (bool, bool, bool) {
         use crate::model::options::Item;
         use std::cell::Cell;
         let cables = Cables::of(&self.cables);
@@ -269,7 +310,14 @@ impl Project {
                 _ => {}
             }
         }
-        (devices.get(), with_cables.get())
+        let held = |text: &str, r: crate::model::device_ref::DeviceRef| match r.id() {
+            Some(id) => self.names.tag_of(id) == Some(text),
+            None => text.is_empty() || !self.names.contains_key(text),
+        };
+        let layout = self.layout.enclosures.iter().all(|e| {
+            held(&e.device_tag, e.device) && held(&e.owner_device, e.owner) && e.items.iter().all(|it| held(&it.tag, it.device) && held(&it.owner_device, it.owner))
+        });
+        (devices.get(), with_cables.get(), layout)
     }
 
     /// Keeps the rows of the four device tables under the ids `names` has for their tags.
