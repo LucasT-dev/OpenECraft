@@ -38,6 +38,7 @@ mod assistant_ui;
 mod backstage;
 mod cables_ui;
 mod cable_rename;
+mod format_ui;
 mod released_ui;
 mod bug_report_ui;
 mod parts_import_ui;
@@ -410,6 +411,8 @@ pub struct App {
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The format dialog of a block property.
+    format: Option<format_ui::Draft>,
     /// An edit of released pages waits for the answer whether to start the next revision.
     released: Option<released_ui::Prompt>,
     /// Report a bug: the form and its screenshot.
@@ -774,6 +777,7 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
+            format: None,
             released: None,
             bug_report: Default::default(),
             bug_report_wanted: false,
@@ -1178,6 +1182,7 @@ impl App {
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
+        self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
         if self.current == crate::projects::MAIN {

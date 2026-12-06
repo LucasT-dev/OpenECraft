@@ -117,6 +117,7 @@ Add missing parts of the example catalog	Lisää esimerkkiluettelosta puuttuvat 
 Add pane	Lisää ruutu
 Add part…	Lisää osa…
 Add profile for this connector	Lisää profiili tälle konnektorille
+Add property	Lisää ominaisuus
 Add rule	Lisää sääntö
 Add sort key	Lisää lajitteluavain
 Add the facing cutout in {}	Lisää vastakkainen aukko kohteeseen {}
@@ -549,6 +550,7 @@ Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotett
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
+Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
 Counter-clockwise, e.g. 90 for texts running upwards	Vastapäivään, esim. 90 ylöspäin kulkeville teksteille
 Cover sheet, overview, graphics, report, mounting layout or a page template	Kansilehti, yleiskuva, grafiikka, raportti, asennuskuva tai sivumalli
@@ -830,11 +832,13 @@ Edit mode: drag the buildings to their places in the site plan and turn them; a 
 Edit template	Muokkaa mallia
 Editable copy of this plot frame	Tämän piirustuskehyksen muokattava kopio
 Editable copy of this title block	Tämän nimiön muokattava kopio
+Edits the format of a block property as text or as a list of elements	Muokkaa lohko-ominaisuuden muotoa tekstinä tai elementtien luettelona
 Effective surface	Tehollinen pinta-ala
 Electrical calculations	Sähkölaskelmat
 Electrical devices	Sähkölaitteet
 Electrical devices that actuate or monitor a fluid device (solenoid coils, position and pressure switches); both schematics show cross references to each other.	Sähkölaitteet, jotka ohjaavat tai valvovat fluidilaitetta (magneettikelat, raja- ja painekytkimet); molemmat kaaviot näyttävät ristiviittaukset toisiinsa.
 Electro-fluid	Sähkö-fluidi
+Elements	Elementit
 Ellipse	Ellipsi
 Embed as document page	Upota asiakirjasivuksi
 Embeds a file (PDF, Word, Excel, image …) as a page	Upottaa tiedoston (PDF, Word, Excel, kuva …) sivuksi
@@ -893,6 +897,7 @@ Export the messages as CSV	Vie ilmoitukset CSV-muodossa
 Exported {}	Viety {}
 Exporting {}	Viedään {}
 Export…	Vie…
+Expression	Lauseke
 Extend guides to canvas edges	Jatka apuviivat piirtoalueen reunoihin
 Extras	Lisätoiminnot
 FOR APPROVAL	HYVÄKSYTTÄVÄNÄ
@@ -954,6 +959,7 @@ For parts without Stock length; longer profiles have to be joined	Osille, joilla
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Tuontiin EPLANin osien hallintaan (P_ARTICLE_*-attribuutit, tekstit kielellä en_US)
 Format of cross references, structure of the target page, interruption points, contact images	Ristiviittausten muoto, kohdesivun rakenne, katkoskohdat, kosketinkuviot
+Format…	Muoto…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Johtosarjan naulalautapiirustus mittakaavassa haarojen pituuksineen ja liittimien nastataulukoineen
 Forms	Lomakkeet
 Formula	Kaava
@@ -1616,6 +1622,7 @@ One leaf	Yksi lehti
 One level down	Taso alemmas
 One level up	Taso ylemmäs
 One row per label	Yksi rivi merkintäkilpeä kohden
+Only a join has separators	Vain joinilla on erottimia
 Only devices on the current page	Vain nykyisen sivun laitteet
 Only frames no page uses can be deleted	Vain kehykset, joita mikään sivu ei käytä, voi poistaa
 Only messages of the current page	Vain nykyisen sivun ilmoitukset
@@ -2174,6 +2181,7 @@ Save file…	Tallenna tiedosto…
 Save locally	Tallenna paikallisesti
 Save locally to {}	Tallenna paikallisesti kohteeseen {}
 Save locally; {} on the project server stays unchanged	Tallenna paikallisesti; {} projektipalvelimella pysyy ennallaan
+Save or cancel the changes to edit another property.	Tallenna tai peruuta muutokset muokataksesi toista ominaisuutta.
 Save page as macro…	Tallenna sivu makrona…
 Save page as template	Tallenna sivu mallina
 Save page as template…	Tallenna sivu mallina…
@@ -2266,6 +2274,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Puolipiste
 Send	Lähetä
 Separator	Erotin
+Separator text	Erotinteksti
 Server URL	Palvelimen URL
 Server address and sign-in	Palvelimen osoite ja kirjautuminen
 Server project properties	Palvelinprojektin ominaisuudet
@@ -2546,10 +2555,13 @@ The endpoint cannot start: {}	Päätepiste ei voi käynnistyä: {}
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Kaapin pinta, jonka kanssa levy on yhdensuuntainen: sen paikka ja etäisyys mitataan sillä pinnalla ja siitä
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Tiedosto ei ole missään muodoista, joista osia luetaan: CSV, JSON, BMEcat, EPLAN XML, EDZ tai kotelokonfiguraattorin ZIP-paketti.
+The format changed while this dialog was open. Reopen it to edit the format.	Muoto muuttui, kun tämä ikkuna oli auki. Avaa se uudelleen muokataksesi muotoa.
+The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäinen osa.
 The horizontal wire	Vaakasuora johdin
 The input reads its connection again, the output follows the program	Tulo lukee jälleen liitäntäänsä, lähtö seuraa ohjelmaa
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The items selected on the page go along with the request	Sivulla valitut kohteet lähetetään pyynnön mukana
+The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Rakenteen mukaan ryhmiteltyjen sivujen tasot: navigaattori, PDF-kirjanmerkit, sisällysluettelo ja lajittelu. Ilman tasoja sivut ryhmitellään koko tunnuksensa mukaan.
 The local recovery copy is of {}: your latest changes are not in it yet	Paikallinen palautuskopio on ajalta {}: viimeisimmät muutoksesi eivät ole vielä siinä
@@ -2625,6 +2637,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
 The symbol is placed in the project	Symbolia käytetään projektissa
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Riviliitinosissa ei ole mainittu päätypidikkeitä tai päätylevyjä (tekniset tiedot End bracket, End plate).
+The text has an error: correct it on the Text tab to edit its elements.	Tekstissä on virhe: korjaa se Teksti-välilehdellä muokataksesi sen elementtejä.
 The timing diagram follows this value now	Ajoituskaavio seuraa nyt tätä arvoa
 The update failed	Päivitys epäonnistui
 The vertical wire	Pystysuora johdin
@@ -2637,6 +2650,7 @@ Theme	Teema
 These settings are edited in their panes:	Näitä asetuksia muokataan omissa ruuduissaan:
 Thickness	Paksuus
 Thinner air needs more air flow	Ohuempi ilma vaatii suuremman ilmavirran
+This format is saved when the property is saved in the property database.	Tämä muoto tallennetaan, kun ominaisuus tallennetaan ominaisuustietokantaan.
 This graphics driver draws a window without the title bar of the system shifted against the mouse pointer: OpenECraft keeps it	Tämä näytönohjaimen ajuri piirtää ikkunan ilman järjestelmän otsikkopalkkia siirrettynä hiiren osoittimeen nähden: OpenECraft pitää sen
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Tämä asennus päivitetään paketinhallinnalla tai käsin: OpenECraft vain ilmoittaa uudesta versiosta.
 This page	Tämä sivu
@@ -2731,6 +2745,7 @@ Values without a property definition (free project properties, removed definitio
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Venttiiliterminaalit, huoltoyksiköt ja jakotukit: niiden fluidilaitteet paikkajärjestyksessä välilyönneillä erotettuina.
 Variable	Muuttuja
 Variable of the program	Ohjelman muuttuja
+Variables	Muuttujat
 Variant	Muunnelma
 Variant {} of macro {} replaced	Makron {1} muunnelma {0} korvattu
 Variant {} of macro {} saved	Makron {1} muunnelma {0} tallennettu
