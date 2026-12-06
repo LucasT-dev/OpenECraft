@@ -31,9 +31,10 @@ What a database would add was checked against the code (upstream `984c1f4`, 2026
 - **One store: JSON files.** The project folder of ADR 0003 holds the project as split JSON files: `Name.oecproj`,
   `pages/`, `data/`, beside `library/`, `documents/` and `models/` as before. `.oec` (one file) and `.oecz` (an
   archive) are the same project in one file. There is no SQLite project store.
-- **Readable diffs.** Records are keyed and named by ObjectId ([ADR 0001](0001-object-ids.md)), not by tag, so a
-  rename changes one value; IDs are written `"client.counter"` (`"3.17"`). Every file is written in one canonical form: one property per line everywhere, symbols and
-  wires included, points inline (`[120, 80]`) and a list of points one point per line, a fixed key order and
+- **Readable diffs.** Records are to be keyed and named by ObjectId ([ADR 0001](0001-object-ids.md)), not by tag, so a
+  rename changes one value, and IDs written `"client.counter"` (`"3.17"`): both with a later layout (plan 3.25),
+  today they are numbers and records are named by tag. Every file is written in one canonical form: one property per line everywhere, symbols and
+  wires included, points inline (`{"x": 120, "y": 80}`), a list of numbers on one line and a list of points one point per line, a fixed key order and
   defaults left out; length never changes the layout. A change is a one-line diff and the merge driver merges by
   line and record. Dense numeric data such as meshes stays in native files.
 - **Few files.** Records are grouped 16 of a kind to a file by default, by kind blocks: a block of IDs reserved for the kind
