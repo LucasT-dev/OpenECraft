@@ -235,6 +235,9 @@ pub struct App {
     /// The docked panes are being drawn (their tree is taken out of `dock`): commands
     /// and device jumps wait in `deferred` until it is back.
     in_dock: bool,
+    /// A window of panes had the mouse down or a focused field when it was last drawn:
+    /// egui keeps pointer and focus per window, `input_busy` sees only the main one.
+    windows_busy: bool,
     /// The ribbon of a window of panes is drawn: it has the system's title bar.
     ribbon_window: bool,
     deferred: Vec<Deferred>,
@@ -591,6 +594,7 @@ impl App {
             routing_worker: openecraft_ui::io::RoutingWorker::start(&cc.egui_ctx),
             routing_search: 0,
             in_dock: false,
+            windows_busy: false,
             ribbon_window: false,
             deferred: Vec::new(),
             jobs: Vec::new(),
@@ -1472,6 +1476,8 @@ impl eframe::App for App {
         openecraft_ui::nav::set(&ctx, self.editor.gestures.nav(self.shell.nav));
         crate::shortcuts::set(&ctx, &self.editor.shortcuts);
         crate::gestures::set(&ctx, &self.editor.gestures);
+        // Only the windows drawn this frame count; they are drawn after the refresh.
+        let windows_were_busy = std::mem::take(&mut self.windows_busy);
         // Ask about unsaved changes, then keep the window until recovery is ready.
         if ctx.input(|i| i.viewport().close_requested()) && !self.closing {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
@@ -1501,7 +1507,7 @@ impl eframe::App for App {
 
         // The device index follows every committed change; while an edit may be in
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.
-        let editing = self.input_busy(&ctx);
+        let editing = self.input_busy(&ctx) || windows_were_busy;
         self.route_elsewhere();
         self.checks_beside(&ctx);
         self.session.refresh(&self.plugins, editing);
