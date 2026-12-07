@@ -296,7 +296,7 @@ impl PropDef {
         let bad = || tr_fmt!("{}: invalid value \"{}\" ({})", self.title(), v, self.ty.title());
         match self.ty {
             DataType::Quantity => match self.unit_group() {
-                Some(g) => crate::units::parse_in(v, g, g.unit(&self.unit).unwrap_or(g.base())).map(value::number_text).map_err(|_| bad()),
+                Some(g) => crate::units::parse_in(v, g, g.unit(&self.unit).unwrap_or(g.base())).ok().filter(|x| x.is_finite()).map(value::number_text).ok_or_else(bad),
                 None => Ok(v.to_string()),
             },
             DataType::DateTime => value::date_time(v).ok_or_else(bad),
@@ -692,7 +692,7 @@ pub fn parse_bounds(text: &str) -> Result<Option<Bounds>, String> {
     let (lo, hi) = text.split_once("..").ok_or_else(bad)?;
     let side = |s: &str| -> Result<Option<f64>, String> {
         let s = s.trim();
-        if s.is_empty() { Ok(None) } else { s.replace(',', ".").parse().map(Some).map_err(|_| bad()) }
+        if s.is_empty() { Ok(None) } else { s.replace(',', ".").parse::<f64>().ok().filter(|x| x.is_finite()).map(Some).ok_or_else(bad) }
     };
     let b = Bounds { min: side(lo)?, max: side(hi)? };
     if b.min.zip(b.max).is_some_and(|(a, z)| a > z) {
