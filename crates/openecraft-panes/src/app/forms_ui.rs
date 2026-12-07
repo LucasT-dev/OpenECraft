@@ -263,23 +263,25 @@ pub fn title_of<'a>(column: &'a str, headers: &[&str], titles: &[&'a str]) -> &'
 }
 
 /// Shown columns in their order, then the hidden ones; with their widths. `headers`
-/// are the keys stored in the form, `titles` what the user sees.
-pub fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str], widths: &[f32]) -> Edit {
+/// are the keys stored in the form, `titles` what the user sees; returns the edit and a shown
+/// column to move (its header) with the one to put it before, for `move_report_column`.
+pub fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str], titles: &[&str], widths: &[f32]) -> (Edit, Option<(String, Option<String>)>) {
     ui.label(RichText::new(tr("Columns")).strong());
     let texts: Vec<Text> = headers.iter().map(|h| Text::Owned(h.to_string())).collect();
     let shown: Vec<usize> = forms::report_columns(Some(form), &texts);
     let mut order: Vec<(usize, bool)> = shown.iter().map(|&c| (c, true)).collect();
     order.extend((0..headers.len()).filter(|c| !shown.contains(c)).map(|c| (c, false)));
     let (mut edit, mut changed) = (Edit::None, false);
-    let n = order.len();
-    let mut swap = None;
+    // Only the shown columns keep an order: the hidden ones do not move.
+    let n = shown.len();
+    let mut step = None;
     for (pos, (c, on)) in order.iter_mut().enumerate() {
         ui.horizontal(|ui| {
-            if ui.add_enabled_ui(pos > 0, |ui| icons::button(ui, Icon::Upload, tr("Move up"))).inner.clicked() {
-                swap = Some((pos, pos - 1));
+            if ui.add_enabled_ui(pos > 0 && pos < n, |ui| icons::button(ui, Icon::Upload, tr("Move up"))).inner.clicked() {
+                step = Some((pos, true));
             }
             if ui.add_enabled_ui(pos + 1 < n, |ui| icons::button(ui, Icon::Download, tr("Move down"))).inner.clicked() {
-                swap = Some((pos, pos + 1));
+                step = Some((pos, false));
             }
             let h = headers[*c];
             let mut w = form.widths.get(h).copied().unwrap_or(widths[*c]);
@@ -323,16 +325,15 @@ pub fn columns_editor(ui: &mut egui::Ui, form: &mut ReportForm, headers: &[&str]
         });
     }
     edit.changed(changed);
-    if let Some((a, b)) = swap {
-        order.swap(a, b);
-        edit.clicked(true, "move_report_column");
+    if let Some((column, before)) = step.and_then(|(pos, up)| openecraft_core::model::list_step(&shown, pos, up)) {
+        return (edit, Some((headers[column].to_string(), before.map(|c| headers[c].to_string()))));
     }
-    if changed || swap.is_some() {
+    if changed {
         let cols: Vec<usize> = order.iter().filter(|(_, on)| *on).map(|(c, _)| *c).collect();
         let all_in_order = cols.len() == headers.len() && cols.iter().enumerate().all(|(i, c)| i == *c);
         form.columns = if all_in_order || cols.is_empty() { Vec::new() } else { cols.iter().map(|&c| headers[c].to_string()).collect() };
     }
-    edit
+    (edit, None)
 }
 
 /// Gives whether the column changed.

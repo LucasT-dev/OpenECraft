@@ -297,7 +297,7 @@ pub const TYPED: &[&str] = &[
     // structure
     "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
-    "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "mark_mounted", "remove_old_wiring_marks",
+    "renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_wiring_marks",
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
@@ -316,7 +316,7 @@ pub const TYPED: &[&str] = &[
     "add_rack", "mount_in_rack",
     "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "save_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
-    "remove_report_block",
+    "remove_report_block", "move_report_column",
     "use_successor_parts",
     // buildings, panel layout, routing
     "list_buildings", "plot", "locate", "measure", "list_cable_parts", "list_routing", "list_cables",

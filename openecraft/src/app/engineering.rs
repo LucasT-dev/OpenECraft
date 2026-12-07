@@ -627,6 +627,7 @@ impl App {
         choices.dedup_by(|a, b| a.0 == b.0);
         let mut export: Option<bool> = None;
         let mut picked = Vec::new();
+        let mut moved = None;
         let s = &mut self.session.prj.legacy_mut().marking;
         ui.scope(|ui| {
             ui.label(RichText::new(tr("Wire markers")).strong());
@@ -663,7 +664,7 @@ impl App {
             });
             ui.separator();
             ui.label(RichText::new(tr("Labeling scheme")).strong());
-            scheme_editor(ui, s);
+            moved = scheme_editor(ui, s);
             ui.separator();
             ui.horizontal(|ui| {
                 ui.label(tr_fmt!("{} markers", markers.iter().map(|m| m.count).sum::<u32>()));
@@ -677,6 +678,10 @@ impl App {
         });
         for number in picked {
             parts::ensure_in_project(self.session.prj.legacy_mut(), &self.parts_db, &number);
+        }
+        if let Some((column, before)) = moved {
+            let args = super::plugins_ui::move_args(serde_json::json!({ "name": marking::scheme(&self.session.prj.marking, None).unwrap_or_default().name, "column": column }), before);
+            self.named_step(ctx, "move_marking_column", args);
         }
         if let Some(excel) = export {
             let scheme = marking::scheme(&self.session.prj.marking, None).unwrap_or_default();

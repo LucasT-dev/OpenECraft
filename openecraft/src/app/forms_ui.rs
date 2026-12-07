@@ -5,7 +5,8 @@ use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::forms::{self, Form, FormItem, FormLibrary, ReportForm};
 use openecraft_core::geom::p;
 use crate::io::Purpose;
-use openecraft_core::model::{Project, ReportKind};
+use openecraft_core::model::{Project, ReportId, ReportKind};
+use openecraft_core::params::Text;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::forms_ui::*;
 
@@ -430,6 +431,7 @@ impl App {
         let exists = stored.is_some();
         let mut form = stored.cloned().unwrap_or_default();
         let mut edit = Edit::None;
+        let mut moved = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             egui::Grid::new("rform").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 if !fu.scheme.is_empty() {
@@ -490,7 +492,9 @@ impl App {
                 ui.separator();
             }
             ui.columns(2, |cols| {
-                edit.and(columns_editor(&mut cols[0], &mut form, &headers, &titles, &table.widths));
+                let (columns, column_moved) = columns_editor(&mut cols[0], &mut form, &headers, &titles, &table.widths);
+                edit.and(columns);
+                moved = column_moved;
                 edit.and(filter_editor(&mut cols[1], &mut form, &headers, &titles));
                 cols[1].add_space(8.0);
                 edit.and(sort_editor(&mut cols[1], &mut form, &headers, &titles));
@@ -503,13 +507,35 @@ impl App {
                 ui.weak(tr("Applies to report pages, the PDF and the print export."));
             });
         });
+        let mut command = None;
+        if let Some(m) = moved {
+            command = column_move(kind, &fu.scheme, &mut form, &table.headers, m);
+            // A plugin's report moves its column in the form: a step of its own.
+            if command.is_none() {
+                edit.clicked(true, "move_report_column");
+            }
+        }
         let edits = vec![(edit, Put::Report(kind, fu.scheme.clone(), form))];
         let ctx = ui.ctx().clone();
         self.forms_write(&ctx, edits, steps);
         self.typed_into(&ctx, name.0, name.1);
+        if let Some(args) = command {
+            self.named_step(&ctx, "move_report_column", args);
+        }
         action
     }
 }
 
+/// A column moved in the columns editor: the arguments of `move_report_column` for a built-in
+/// report, so the step is typed. shortcut: the headers of a plugin's report are not known to a
+/// command, so its `form` changes here with the rest of the form, until commands see the registry.
+fn column_move(kind: ReportId, scheme: &str, form: &mut ReportForm, headers: &[Text], (column, before): (String, Option<String>)) -> Option<serde_json::Value> {
+    if kind.builtin().is_some() {
+        return Some(super::plugins_ui::move_args(serde_json::json!({ "kind": kind.as_str(), "scheme": scheme, "column": column }), before));
+    }
+    // The columns are the ones of the report: the move is not refused.
+    let _ = forms::move_report_column(form, headers, &column, before.as_deref());
+    None
+}
 #[cfg(test)]
 mod tests;
