@@ -72,3 +72,11 @@ pub fn run_named(session: &mut crate::session::Session, plugins: &openecraft_api
     let command = plugins.command(name).ok_or_else(|| tr_fmt!("Unknown command: {}", name))?;
     session.run_command(plugins, command, openecraft_core::engine::Origin::Editor, &args.as_object().cloned().unwrap_or_default())
 }
+
+/// The arguments `args` of a move command with the item to put it before; without one: the end.
+pub fn move_args(mut args: Value, before: Option<String>) -> Value {
+    if let Some(b) = before {
+        args["before"] = b.into();
+    }
+    args
+}
