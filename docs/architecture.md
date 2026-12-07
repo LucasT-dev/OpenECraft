@@ -16,7 +16,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                   ├─► openecraft-base (foundations of the model; i18n, parts)
                   │     └─► openecraft-model (the data of a project) ─► openecraft-design (netlist, edits, electrical, PLC, fluid, harness, panel, routing)
                   └─► openecraft-core (re-exports base, model and design) ─► openecraft-formats (3D exports; + jt, xt), openecraft-pdf, openecraft-dwg
-                           │                                  └─► openecraft-dxf, -epr, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
+                           │                                  └─► openecraft-dxf, -epr, -epj, -kicad, -freecad, -aml, -harness-formats, -integration (exchange formats)
                            │                                  └─► openecraft-analysis (built-in check and report registries, the analysis with them and the exports that need it)
                            │                                  └─► openecraft-api ─► editor, cli
                            └─► project-server, view, session, ... (no acadrust, no fonts)
@@ -241,7 +241,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    layout as a FreeCAD macro, device positions from a FreeCAD document), `epr` (projects
    of Elektroplanung read as a project: the container, its records, the drawing of a
    symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
-   floor plan and their building in the layout; `docs/epr-format.md`).
+   floor plan and their building in the layout; `docs/epr-format.md`), `epj` (the pages of an EPLAN
+   project export read as a project: schematic pages with their devices, drawn with the symbols
+   the export defines).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control; `storage::canonical` is the one writer of
    its files, one property per line, defaults left out, the same bytes for the same project
