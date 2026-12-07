@@ -125,6 +125,31 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   modifications sur la même ligne ou des lignes voisines laissent les deux versions
   dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
+- **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
+  commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
+  fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
+  `--files` (séparés par `;`), sous la forme que leur donne l'éditeur sans changer leur
+  contenu : une propriété par ligne et, dans les fichiers que le pilote de fusion lit selon
+  leur type (pages, appareils, câbles, ...), les clés dans l'ordre de l'écriture et les
+  valeurs par défaut omises ; les autres fichiers gardent l'ordre de leurs clés. Le
+  relancer ne change rien ; `--check` n'écrit rien, liste les fichiers qui ne sont pas sous
+  cette forme et échoue s'il y en a. Un fichier d'un type qui ne se lit pas comme ce type
+  (par exemple une valeur d'une autre sorte) est listé (`not_typed`) et
+  laissé tel quel, et `--check` échoue sur lui. `fmt` ne prend que les fichiers d'un
+  projet de cette version : ouvrez d'abord un projet d'une version plus ancienne avec
+  l'éditeur ou la ligne de commande et enregistrez-le une fois. `show_file` affiche un
+  fichier d'un projet avec le nom après chaque ID d'objet (repère d'appareil et de câble,
+  nom de page, numéro de fil, identifiant de structure), `find_device` le fichier, la
+  ligne et l'enregistrement d'un appareil par son repère complet (`=PLANT+CAB1-K1`) ou de
+  tous les appareils d'un nom (`-K1`). Une vérification des fichiers par `check`
+  (schémas, ID, références) et un hook de pré-commit viendront plus tard.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné
   ou un dossier de projet crée ses objets sous un numéro de client qui lui est propre, de
   sorte que deux personnes qui ajoutent des objets sur leurs branches ne leur donnent pas

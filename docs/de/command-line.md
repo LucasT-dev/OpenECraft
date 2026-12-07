@@ -128,6 +128,33 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
+- **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
+  auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
+  geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die
+  Dateien von `--files` (getrennt durch `;`) in der Form, in der der Editor sie schreibt,
+  ohne ihren Inhalt zu ändern: eine Eigenschaft pro Zeile und, in den Dateien, die der
+  Merge-Treiber nach ihrem Typ liest (Seiten, Betriebsmittel, Kabel, ...), die Schlüssel
+  in der Reihenfolge des Schreibers und Werte mit Standardwert weggelassen; andere Dateien
+  behalten die Reihenfolge ihrer Schlüssel. Ein zweiter Lauf ändert nichts; `--check`
+  schreibt nichts, listet die Dateien, die nicht in dieser Form sind, und schlägt fehl,
+  wenn es welche gibt. Eine Datei eines Typs, die sich nicht als dieser Typ lesen lässt
+  (etwa ein Wert einer anderen Art), wird aufgeführt
+  (`not_typed`) und bleibt, wie sie ist, und `--check` schlägt bei ihr fehl. `fmt` nimmt
+  nur die Dateien eines Projekts dieser Version: Öffnen Sie ein Projekt einer älteren
+  Version zuerst mit dem Editor oder der Kommandozeile und speichern Sie es einmal.
+  `show_file` gibt eine Datei eines Projekts mit dem Namen hinter jeder Objekt-ID aus
+  (Betriebsmittel- und Kabelkennzeichen, Seitenname, Verbindungsnummer,
+  Strukturkennzeichen), `find_device` die Datei, die Zeile und den Datensatz eines
+  Betriebsmittels nach seinem vollständigen Kennzeichen (`=PLANT+CAB1-K1`) oder aller
+  Betriebsmittel eines Namens (`-K1`). Eine Prüfung der Dateien mit `check` (Schemas,
+  IDs, Verweise) und ein Pre-Commit-Hook folgen später.
+
+  ```bash
+  openecraft-cli fmt --path plant --check
+  openecraft-cli show_file --path plant/pages/12.json
+  openecraft-cli find_device --path plant --tag -K1
+  ```
+
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
   Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Client-Nummer,
   sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben
